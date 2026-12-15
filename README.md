@@ -12,8 +12,8 @@
 理念说得再好，也要能被检验。以下是仓库里**当前真实可运行**的东西：
 
 ```bash
-git clone https://github.com/<你的用户名>/quant-portfolio.git
-cd quant-portfolio
+git clone https://github.com/LICREATION/Li-.git
+cd Li-
 pip install -r requirements.txt
 
 # 主线项目：A股机器学习资产定价（当前为 6 只 ETF 演示模式）
@@ -23,8 +23,9 @@ python 05_ml_asset_pricing/04_A股机器学习资产定价_复现骨架.py
 | 模块 | 状态 | 能跑出什么 |
 |---|---|---|
 | `05_ml_asset_pricing/` | ✅ 骨架可运行 | 月频面板 → 12 个横截面特征 → 滚动窗口训练 → 样本外 R² → 多空十分位收益 |
+| `06_financial_ai/` | ✅ 可运行 | PyCaret AutoML 个人作业 notebook（Colab），Windows / Colab 双兼容 |
 | `03_backtest/` | 🔧 迁移中 | 存量 36 组回测（6 策略 × 6 ETF），桌面代码整理中 |
-| `01_data/` ·`02_factor/` ·`04_pricing/` | 📋 规划中 | 仅有设计文档 |
+| `01_data/` · `02_factor/` · `04_pricing/` | 📋 规划中 | 仅有设计文档 |
 
 > 状态说明：**✅ 可运行 / 🔧 迁移中 / 📋 规划中**。我不把规划中的东西写成已完成。
 
@@ -33,7 +34,7 @@ python 05_ml_asset_pricing/04_A股机器学习资产定价_复现骨架.py
 ## 二、目录结构
 
 ```text
-quant-portfolio/
+Li-/
 ├── README.md                 项目总览
 ├── 学习日志.md                每周记录：做了什么 / 卡在哪 / 下一步（最新在最前）
 ├── resources.md              精选资源清单（数据源 / 课程 / 工具 / 论文入口）
@@ -47,7 +48,8 @@ quant-portfolio/
 ├── 02_factor/                因子构造：时变 Beta、横截面公司特征
 ├── 03_backtest/              回测引擎：多策略对比 + 真实成本（佣金/滑点/T+1）
 ├── 04_pricing/               期权定价：GBM + 蒙特卡洛
-└── 05_ml_asset_pricing/      主线：复现 Gu, Kelly & Xiu (2020) 于 A 股
+├── 05_ml_asset_pricing/      主线：复现 Gu, Kelly & Xiu (2020) 于 A 股
+└── 06_financial_ai/          金融 AI：PyCaret AutoML 课程作业
 ```
 
 主线研究问题：**机器学习能否在 A 股横截面上预测个股下月收益？样本外表现如何？哪些特征在起作用？**
@@ -60,6 +62,24 @@ quant-portfolio/
 - **36 组策略批量回测**：6 个策略 × 6 个 ETF 板块，含夏普比率与最大回撤对比
 - **历史回放模拟盘**：数据库日线逐 bar 回放 + 模拟撮合（佣金万三 + 滑点 + T+1）
 - **交易决策可视化**：47 次买入 / 32 次卖出 / 10 次止盈 / 3 次止损的完整记录与复盘
+
+> 说明：以上成果完成于 2026 年 7–9 月，代码产出在桌面/本地环境，**整理进仓库仍在进行中（🔧）**。
+
+---
+
+## 三·补、最近三个月做了什么（2026.09 → 12）
+
+按真实状态记录，好的坏的都写：
+
+| 事项 | 状态 | 事实 |
+|---|---|---|
+| 金融 AI · PyCaret AutoML | ✅ 完成 | 个人作业 notebook 已提交，解决 Colab 重启加载 pycaret、Windows/Colab 双兼容 |
+| 投资学课程 · BBM49601 期中 | ✅ 完成 | 0050/0052 ETF 日线 + 8 特征 + 时序切分 + OneR vs 决策树；如实记录 baseline 0.567 / tree 0.479——**模型不如瞎猜，原因待查** |
+| 主线 GKM 复现 | 🔧 骨架完成，暂停 | 骨架可运行，课程与考研期内研究线冻结，未继续推进 |
+| 学习日志监督机制 | ✅ 持续 | 每周核对记录到第 10 周，作为自我监督的公开账本 |
+| 桌面存量代码整理入库 | 🔧 进行中 | 36 组回测、模拟盘代码尚未全部迁入 |
+
+> 这一阶段的主线是考研备考与交换课程，研究推进放慢是主动选择，不是"看起来在忙"。
 
 ---
 
@@ -103,4 +123,4 @@ If you are working on something similar, feel free to reach out.
 
 ---
 
-最后更新：2026-09-19
+最后更新：2026-12-15
